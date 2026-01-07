@@ -406,7 +406,7 @@
             aspect-ratio: 1;
             background: var(--black-card);
         }
-        .gallery-item:first-child { grid-column: span 2; grid-row: span 2; }
+        .gallery-item:first-child { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
         .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
         .gallery-item:hover img { transform: scale(1.08); }
         .gallery-overlay {
@@ -563,7 +563,7 @@
 <body>
 
     <nav id="navbar">
-        <img src="logo.jpg" alt="Boomerang Pub" class="nav-logo">
+        <img src="logo.png" alt="Boomerang Pub" class="nav-logo">
         <ul class="nav-links">
             <li><a href="#hero">Home</a></li>
             <li><a href="#menu">Menu</a></li>
@@ -580,7 +580,7 @@
         <div class="hero-bg"></div>
         <div class="hero-glow"></div>
         <div class="hero-content">
-            <img src="logo.jpg" alt="Boomerang Pub" class="hero-logo">
+            <img src="logo.png" alt="Boomerang Pub" class="hero-logo">
             <p class="hero-tagline">Food & Drinks Since 2016</p>
             <div class="hero-cta">
                 <a href="#menu" class="btn btn-primary">Scopri il Menu</a>
@@ -634,12 +634,24 @@
                 <div class="gallery-overlay"><span class="gallery-label">Eventi Speciali</span></div>
             </div>
             <div class="gallery-item reveal">
-                <img src="drink.jpg" alt="Cocktails">
-                <div class="gallery-overlay"><span class="gallery-label">Cocktails</span></div>
+                <img src="gazebo.jpg" alt="Aperitivo">
+                <div class="gallery-overlay"><span class="gallery-label">Aperitivo</span></div>
             </div>
             <div class="gallery-item reveal">
-                <img src="clubsandwich.jpg" alt="Food">
-                <div class="gallery-overlay"><span class="gallery-label">Food</span></div>
+                <img src="haburger.jpg" alt="Burger">
+                <div class="gallery-overlay"><span class="gallery-label">Burger</span></div>
+            </div>
+            <div class="gallery-item reveal">
+                <img src="greygoose.jpg" alt="Premium Spirits">
+                <div class="gallery-overlay"><span class="gallery-label">Premium Spirits</span></div>
+            </div>
+            <div class="gallery-item reveal">
+                <img src="fumoso.jpg" alt="Fumoso Burger">
+                <div class="gallery-overlay"><span class="gallery-label">Fumoso</span></div>
+            </div>
+            <div class="gallery-item reveal">
+                <img src="drinkss.jpg" alt="Gin Selection">
+                <div class="gallery-overlay"><span class="gallery-label">Gin Selection</span></div>
             </div>
         </div>
     </section>
@@ -692,7 +704,7 @@
     </section>
 
     <footer>
-        <img src="logo.jpg" alt="Boomerang Pub" class="footer-logo">
+        <img src="logo.png" alt="Boomerang Pub" class="footer-logo">
         <p class="footer-text">© 2024 BOOMERANG SNC DI BOSCOLO MATTEO & C. • P.IVA 04478780275</p>
     </footer>
 
