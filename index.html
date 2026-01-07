@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boomerang Pub | Food and Drinks | Quarto d'Altino</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --red-primary: #c41e3a;
+            --red-dark: #8b1428;
+            --red-light: #e63946;
+            --black-deep: #080808;
+            --black-soft: #111111;
+            --black-card: #161616;
+            --black-lighter: #1e1e1e;
+            --white: #ffffff;
+            --gray: #888888;
+            --gray-light: #aaaaaa;
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--black-deep);
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 9999;
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--black-deep); }
+        ::-webkit-scrollbar-thumb { background: var(--red-primary); border-radius: 4px; }
+
+        nav {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            padding: 1.2rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: linear-gradient(to bottom, rgba(8,8,8,0.98) 0%, rgba(8,8,8,0) 100%);
+            transition: all 0.4s ease;
+        }
+        nav.scrolled {
+            background: rgba(8,8,8,0.98);
+            padding: 0.8rem 4rem;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 4px 30px rgba(196, 30, 58, 0.15);
+        }
+        .nav-logo {
+            height: 55px;
+            transition: transform 0.3s ease;
+            filter: drop-shadow(0 0 10px rgba(196, 30, 58, 0.3));
+        }
+        .nav-logo:hover { transform: scale(1.05); }
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: color 0.3s ease;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 0; height: 2px;
+            background: linear-gradient(90deg, var(--red-primary), var(--red-light));
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover { color: var(--red-light); }
+        .nav-links a:hover::after { width: 100%; }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: 
+                radial-gradient(ellipse at 20% 80%, rgba(196, 30, 58, 0.12) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(196, 30, 58, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(20, 20, 20, 1) 0%, var(--black-deep) 70%);
+        }
+        .hero-glow {
+            position: absolute;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(196, 30, 58, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            animation: pulse-glow 4s ease-in-out infinite;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+            50% { opacity: 0.8; transform: translate(-50%, -50%) scale(1.1); }
+        }
+        .hero-content {
+            text-align: center;
+            z-index: 10;
+            padding: 2rem;
+        }
+        .hero-logo {
+            width: 260px;
+            max-width: 70vw;
+            margin-bottom: 1.5rem;
+            animation: logoReveal 1.2s ease-out;
+            filter: drop-shadow(0 0 40px rgba(196, 30, 58, 0.6));
+        }
+        @keyframes logoReveal {
+            0% { opacity: 0; transform: scale(0.8) translateY(20px); filter: blur(10px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); filter: drop-shadow(0 0 40px rgba(196, 30, 58, 0.6)) blur(0); }
+        }
+        .hero-tagline {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            letter-spacing: 10px;
+            color: var(--gray-light);
+            margin-bottom: 3rem;
+            animation: fadeUp 1s ease-out 0.4s both;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero-cta {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeUp 1s ease-out 0.7s both;
+        }
+        .btn {
+            padding: 1rem 2.5rem;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--red-primary) 0%, var(--red-dark) 100%);
+            color: var(--white);
+            box-shadow: 0 10px 40px rgba(196, 30, 58, 0.4);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 50px rgba(196, 30, 58, 0.6);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+        .btn-outline:hover {
+            background: var(--white);
+            color: var(--black-deep);
+            border-color: var(--white);
+            transform: translateY(-3px);
+        }
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-12px); }
+            60% { transform: translateX(-50%) translateY(-6px); }
+        }
+        .scroll-indicator svg { width: 28px; height: 28px; stroke: var(--gray); opacity: 0.5; }
+
+        section { padding: 7rem 4rem; position: relative; }
+        .section-header { text-align: center; margin-bottom: 4rem; }
+        .section-label {
+            font-size: 0.75rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--red-primary);
+            margin-bottom: 1rem;
+            display: block;
+        }
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2.5rem, 7vw, 5rem);
+            background: linear-gradient(135deg, var(--white) 0%, var(--gray) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        #menu { background: linear-gradient(180deg, var(--black-deep) 0%, var(--black-soft) 50%, var(--black-deep) 100%); }
+        .menu-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2.5rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .menu-card-link { text-decoration: none; color: inherit; display: block; }
+        .menu-card {
+            background: linear-gradient(145deg, var(--black-card) 0%, var(--black-lighter) 100%);
+            border-radius: 24px;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(255,255,255,0.05);
+            height: 100%;
+        }
+        .menu-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.15) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            z-index: 1;
+        }
+        .menu-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 80px rgba(196, 30, 58, 0.2);
+        }
+        .menu-card:hover::before { opacity: 1; }
+        .menu-card-visual {
+            height: 220px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--black-soft) 0%, var(--black-card) 100%);
+        }
+        .menu-card-icon {
+            font-size: 5rem;
+            filter: grayscale(0.3);
+            transition: transform 0.5s ease, filter 0.5s ease;
+        }
+        .menu-card:hover .menu-card-icon { transform: scale(1.2) rotate(-5deg); filter: grayscale(0); }
+        .menu-card-content { padding: 2rem; position: relative; z-index: 2; }
+        .menu-card-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            letter-spacing: 3px;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .menu-card-title span { width: 40px; height: 3px; background: linear-gradient(90deg, var(--red-primary), transparent); }
+        .menu-card-desc { color: var(--gray); font-size: 0.9rem; margin-bottom: 1.5rem; line-height: 1.7; }
+        .menu-card-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--red-light);
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: gap 0.3s ease;
+        }
+        .menu-card:hover .menu-card-cta { gap: 1rem; }
+
+        .menu-page {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: var(--black-deep);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+        .menu-page.active { display: block; }
+        .menu-page-header {
+            position: sticky;
+            top: 0;
+            background: linear-gradient(to bottom, var(--black-deep) 0%, var(--black-deep) 80%, transparent 100%);
+            padding: 2rem 4rem 3rem;
+            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .menu-page-title { font-family: 'Bebas Neue', sans-serif; font-size: 3rem; letter-spacing: 5px; }
+        .menu-close-btn {
+            width: 50px; height: 50px;
+            border-radius: 50%;
+            background: var(--black-card);
+            border: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .menu-close-btn:hover { background: var(--red-primary); transform: rotate(90deg); }
+        .menu-close-btn svg { width: 24px; height: 24px; stroke: var(--white); }
+        .menu-page-content { padding: 0 4rem 4rem; max-width: 1200px; margin: 0 auto; }
+        .menu-category { margin-bottom: 4rem; }
+        .menu-category-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+            position: relative;
+            display: inline-block;
+        }
+        .menu-category-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px; left: 0;
+            width: 60px; height: 3px;
+            background: linear-gradient(90deg, var(--red-primary), transparent);
+        }
+        .menu-category-subtitle {
+            color: var(--gray);
+            font-size: 0.85rem;
+            font-style: italic;
+            margin-bottom: 2rem;
+            margin-top: 1rem;
+        }
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .menu-item {
+            background: var(--black-card);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.03);
+            transition: all 0.3s ease;
+        }
+        .menu-item:hover {
+            background: var(--black-lighter);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .menu-item-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem; }
+        .menu-item-name { font-weight: 600; font-size: 1rem; color: var(--white); flex: 1; padding-right: 1rem; }
+        .menu-item-price { font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; color: var(--red-light); white-space: nowrap; }
+        .menu-item-desc { color: var(--gray); font-size: 0.8rem; line-height: 1.5; }
+        .menu-item-tags { display: flex; gap: 0.5rem; margin-top: 0.75rem; flex-wrap: wrap; }
+        .menu-item-tag {
+            font-size: 0.65rem;
+            padding: 0.25rem 0.6rem;
+            background: rgba(196, 30, 58, 0.15);
+            color: var(--red-light);
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        #gallery { background: var(--black-deep); }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .gallery-item {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            aspect-ratio: 1;
+            background: var(--black-card);
+        }
+        .gallery-item:first-child { grid-column: span 2; grid-row: span 2; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .gallery-item:hover img { transform: scale(1.08); }
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(196, 30, 58, 0.9) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+        }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .gallery-label { font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; letter-spacing: 2px; }
+
+        #events { background: linear-gradient(180deg, var(--black-deep) 0%, var(--black-soft) 100%); }
+        .event-card {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--black-card);
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+        }
+        .event-image { width: 100%; height: 100%; object-fit: cover; min-height: 400px; }
+        .event-content { padding: 3rem; display: flex; flex-direction: column; justify-content: center; }
+        .event-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--red-primary), var(--red-dark));
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            width: fit-content;
+        }
+        .event-title { font-family: 'Bebas Neue', sans-serif; font-size: 2.8rem; letter-spacing: 3px; margin-bottom: 1rem; line-height: 1; }
+        .event-details { color: var(--gray); margin-bottom: 2rem; }
+        .event-details p { margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.75rem; }
+
+        #contact {
+            background: radial-gradient(ellipse at 50% 100%, rgba(196, 30, 58, 0.12) 0%, transparent 60%), var(--black-deep);
+            text-align: center;
+        }
+        .contact-address { font-size: 1.1rem; color: var(--gray); margin-bottom: 1.5rem; }
+        .contact-phone {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: var(--white);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 2.5rem;
+            transition: color 0.3s ease;
+        }
+        .contact-phone:hover { color: var(--red-light); }
+        .contact-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 3rem; }
+        .btn-whatsapp { background: #25D366; color: var(--white); box-shadow: 0 10px 40px rgba(37, 211, 102, 0.3); }
+        .btn-whatsapp:hover { background: #20bd5a; box-shadow: 0 15px 50px rgba(37, 211, 102, 0.5); }
+        .btn-whatsapp svg { width: 22px; height: 22px; fill: currentColor; }
+        .social-links { display: flex; gap: 1.5rem; justify-content: center; }
+        .social-link {
+            width: 55px; height: 55px;
+            border-radius: 50%;
+            background: var(--black-card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+        .social-link:hover {
+            background: var(--red-primary);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(196, 30, 58, 0.4);
+        }
+        .social-link svg { width: 26px; height: 26px; fill: var(--white); }
+
+        footer {
+            background: var(--black-soft);
+            padding: 2.5rem 4rem;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        .footer-logo { height: 45px; margin-bottom: 1rem; opacity: 0.6; }
+        .footer-text { color: var(--gray); font-size: 0.8rem; }
+        .footer-text a { color: var(--gray); text-decoration: none; transition: color 0.3s ease; }
+        .footer-text a:hover { color: var(--red-light); }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 2rem; right: 2rem;
+            width: 60px; height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 25px rgba(37, 211, 102, 0.5);
+            z-index: 1000;
+            transition: all 0.4s ease;
+            animation: pulse-wa 2s infinite;
+        }
+        @keyframes pulse-wa {
+            0%, 100% { box-shadow: 0 5px 25px rgba(37, 211, 102, 0.5); }
+            50% { box-shadow: 0 5px 40px rgba(37, 211, 102, 0.8); }
+        }
+        .whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 8px 35px rgba(37, 211, 102, 0.7); }
+        .whatsapp-float svg { width: 32px; height: 32px; fill: var(--white); }
+
+        .mobile-menu-btn { display: none; flex-direction: column; gap: 5px; cursor: pointer; z-index: 1001; }
+        .mobile-menu-btn span { width: 28px; height: 2px; background: var(--white); transition: all 0.3s ease; }
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 1024px) {
+            section { padding: 5rem 2rem; }
+            nav { padding: 1rem 2rem; }
+            .menu-cards-grid { grid-template-columns: 1fr; max-width: 500px; }
+            .event-card { grid-template-columns: 1fr; }
+            .event-image { min-height: 280px; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .gallery-item:first-child { grid-column: span 2; grid-row: span 1; }
+            .menu-page-header { padding: 1.5rem 2rem 2rem; }
+            .menu-page-content { padding: 0 2rem 3rem; }
+        }
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0; left: 0;
+                width: 100%; height: 100vh;
+                background: var(--black-deep);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 2rem;
+                transform: translateX(-100%);
+                transition: transform 0.4s ease;
+            }
+            .nav-links.active { transform: translateX(0); }
+            .mobile-menu-btn { display: flex; }
+            .gallery-grid { grid-template-columns: 1fr; }
+            .gallery-item:first-child { grid-column: span 1; }
+            .hero-logo { width: 180px; }
+            .menu-items { grid-template-columns: 1fr; }
+            .menu-page-title { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <img src="logo.jpg" alt="Boomerang Pub" class="nav-logo">
+        <ul class="nav-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#events">Eventi</a></li>
+            <li><a href="#contact">Contatti</a></li>
+        </ul>
+        <div class="mobile-menu-btn" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <section class="hero" id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-glow"></div>
+        <div class="hero-content">
+            <img src="logo.jpg" alt="Boomerang Pub" class="hero-logo">
+            <p class="hero-tagline">Food & Drinks Since 2016</p>
+            <div class="hero-cta">
+                <a href="#menu" class="btn btn-primary">Scopri il Menu</a>
+                <a href="https://wa.me/393276553720" class="btn btn-outline" target="_blank">Prenota Ora</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
+        </div>
+    </section>
+
+    <section id="menu">
+        <div class="section-header reveal">
+            <span class="section-label">La nostra offerta</span>
+            <h2 class="section-title">Il Menu</h2>
+        </div>
+        <div class="menu-cards-grid">
+            <a href="#" class="menu-card-link" onclick="openMenuPage('drinks'); return false;">
+                <div class="menu-card reveal">
+                    <div class="menu-card-visual"><span class="menu-card-icon">🍹</span></div>
+                    <div class="menu-card-content">
+                        <h3 class="menu-card-title">Drinks <span></span></h3>
+                        <p class="menu-card-desc">Cocktail artigianali, birre selezionate, gin tonic premium, long drinks e molto altro.</p>
+                        <span class="menu-card-cta">Esplora i Drinks →</span>
+                    </div>
+                </div>
+            </a>
+            <a href="#" class="menu-card-link" onclick="openMenuPage('food'); return false;">
+                <div class="menu-card reveal">
+                    <div class="menu-card-visual"><span class="menu-card-icon">🍔</span></div>
+                    <div class="menu-card-content">
+                        <h3 class="menu-card-title">Food <span></span></h3>
+                        <p class="menu-card-desc">Burger gourmet, piadine, toast, insalate fresche e fritti croccanti.</p>
+                        <span class="menu-card-cta">Esplora il Food →</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <div class="section-header reveal">
+            <span class="section-label">Vivi l'esperienza</span>
+            <h2 class="section-title">L'Atmosfera</h2>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item reveal">
+                <img src="messaalcolia.jpg" alt="Eventi Boomerang">
+                <div class="gallery-overlay"><span class="gallery-label">Eventi Speciali</span></div>
+            </div>
+            <div class="gallery-item reveal">
+                <img src="drink.jpg" alt="Cocktails">
+                <div class="gallery-overlay"><span class="gallery-label">Cocktails</span></div>
+            </div>
+            <div class="gallery-item reveal">
+                <img src="clubsandwich.jpg" alt="Food">
+                <div class="gallery-overlay"><span class="gallery-label">Food</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="events">
+        <div class="section-header reveal">
+            <span class="section-label">Non perderti</span>
+            <h2 class="section-title">Prossimi Eventi</h2>
+        </div>
+        <div class="event-card reveal">
+            <img src="messaalcolia.jpg" alt="Messa Alcolica" class="event-image">
+            <div class="event-content">
+                <span class="event-badge">Evento Speciale</span>
+                <h3 class="event-title">Messa Alcolica</h3>
+                <div class="event-details">
+                    <p>📅 24 Dicembre</p>
+                    <p>⏰ Dalle 18:00</p>
+                    <p>🎧 DJ Set: Matteo Venice</p>
+                    <p>🎵 Commercial • Top Hits • Christmas</p>
+                </div>
+                <a href="https://wa.me/393276553720?text=Ciao! Vorrei prenotare per la Messa Alcolica del 24 Dicembre" class="btn btn-primary" target="_blank">Prenota</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="section-header reveal">
+            <span class="section-label">Ti aspettiamo</span>
+            <h2 class="section-title">Vieni a Trovarci</h2>
+        </div>
+        <div class="reveal">
+            <p class="contact-address">Via Isonzo, 14 • 30020 Quarto d'Altino (VE)</p>
+            <a href="tel:+393276553720" class="contact-phone">+39 327 655 3720</a>
+            <div class="contact-buttons">
+                <a href="https://wa.me/393276553720?text=Ciao! Vorrei prenotare un tavolo" class="btn btn-whatsapp" target="_blank">
+                    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    Scrivi su WhatsApp
+                </a>
+                <a href="tel:+393276553720" class="btn btn-outline">Chiama</a>
+            </div>
+            <div class="social-links">
+                <a href="https://www.instagram.com/boomerangpub.it" target="_blank" class="social-link" title="Instagram">
+                    <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                </a>
+                <a href="https://www.facebook.com/boomerangpub.it" target="_blank" class="social-link" title="Facebook">
+                    <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <img src="logo.jpg" alt="Boomerang Pub" class="footer-logo">
+        <p class="footer-text">© 2024 BOOMERANG SNC DI BOSCOLO MATTEO & C. • P.IVA 04478780275</p>
+    </footer>
+
+    <a href="https://wa.me/393276553720?text=Ciao! Vorrei prenotare un tavolo" class="whatsapp-float" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+
+    <!-- DRINKS MENU -->
+    <div class="menu-page" id="menu-drinks">
+        <div class="menu-page-header">
+            <h2 class="menu-page-title">🍹 DRINKS MENU</h2>
+            <div class="menu-close-btn" onclick="closeMenuPage('drinks')">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </div>
+        </div>
+        <div class="menu-page-content">
+            <div class="menu-category">
+                <h3 class="menu-category-title">Caffetteria</h3>
+                <div class="menu-items">
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Caffè</span><span class="menu-item-price">1,20 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Caffè Macchiato</span><span class="menu-item-price">1,30 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Caffè Decaffeinato</span><span class="menu-item-price">1,30 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Caffè Ginseng</span><span class="menu-item-price">2 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Caffè Corretto</span><span class="menu-item-price">2 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Caffè Freddo</span><span class="menu-item-price">2 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Latte Macchiato</span><span class="menu-item-price">2,50 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Cappuccino</span><span class="menu-item-price">1,80 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Cioccolata Calda</span><span class="menu-item-price">3 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Tè / Infuso</span><span class="menu-item-price">2,50 €</span></div></div>
+                </div>
+            </div>
+            <div class="menu-category">
+                <h3 class="menu-category-title">Birre alla Spina</h3>
+                <div class="menu-items">
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Ichnusa non Filtrata</span><span class="menu-item-price">4 € / 7 €</span></div><p class="menu-item-desc">Piccola / Media</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Heineken</span><span class="menu-item-price">4 € / 7 €</span></div><p class="menu-item-desc">Piccola / Media</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Birra del Mese</span><span class="menu-item-price">5 € / 8 €</span></div><p class="menu-item-desc">Piccola / Media</p></div>
+                </div>
+            </div>
+            <div class="menu-category">
+                <h3 class="menu-category-title">Birre in Bottiglia</h3>
+                <div class="menu-items">
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Heineken 0.0</span><span class="menu-item-price">4 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Heineken 33cl</span><span class="menu-item-price">4 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Ichnusa 33cl</span><span class="menu-item-price">4 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Corona 33cl</span><span class="menu-item-price">5 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Ceres 33cl</span><span class="menu-item-price">5 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Tennent's Super 33cl</span><span class="menu-item-price">5 €</span></div></div>
+                </div>
+            </div>
+            <div class="menu-category">
+                <h3 class="menu-category-title">Aperitivi</h3>
+                <div class="menu-items">
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Spritz Aperol / Select / Campari</span><span class="menu-item-price">5 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Hugo / Limoncello Spritz</span><span class="menu-item-price">5 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Americano</span><span class="menu-item-price">5 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Negroni / Negroni Sbagliato</span><span class="menu-item-price">6 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Bellini / Mimosa / Rossini</span><span class="menu-item-price">5 €</span></div></div>
+                </div>
+            </div>
+            <div class="menu-category">
+                <h3 class="menu-category-title">Cocktails</h3>
+                <div class="menu-items">
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Mojito</span><span class="menu-item-price">7 €</span></div><p class="menu-item-desc">Classico / Fragola / Frutto della Passione</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Caipirinha / Caipiroska</span><span class="menu-item-price">7 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Moscow Mule</span><span class="menu-item-price">7 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Gin Lemon</span><span class="menu-item-price">7 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Vodka Lemon</span><span class="menu-item-price">7 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Sex on the Beach</span><span class="menu-item-price">7 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Tequila Sunrise</span><span class="menu-item-price">7 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Margarita</span><span class="menu-item-price">7 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Cosmopolitan</span><span class="menu-item-price">7 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Daiquiri</span><span class="menu-item-price">7 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Piña Colada</span><span class="menu-item-price">7 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Long Island Iced Tea</span><span class="menu-item-price">8 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Mai Tai</span><span class="menu-item-price">8 €</span></div></div>
+                </div>
+            </div>
+            <div class="menu-category">
+                <h3 class="menu-category-title">Long Drinks</h3>
+                <div class="menu-items">
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Vodka / Gin / Rum + Mixer</span><span class="menu-item-price">6 €</span></div><p class="menu-item-desc">Con Red Bull, Cola, Tonica, Succo</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Whisky / Bourbon + Mixer</span><span class="menu-item-price">6 €</span></div><p class="menu-item-desc">Con Cola, Ginger</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Jägermeister + Red Bull</span><span class="menu-item-price">6 €</span></div></div>
+                </div>
+            </div>
+            <div class="menu-category">
+                <h3 class="menu-category-title">Gin Tonic Premium</h3>
+                <div class="menu-items">
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Gin Mare</span><span class="menu-item-price">10 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Hendrick's</span><span class="menu-item-price">10 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Monkey 47</span><span class="menu-item-price">12 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Tanqueray</span><span class="menu-item-price">8 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Malfy</span><span class="menu-item-price">9 €</span></div></div>
+                </div>
+            </div>
+            <div class="menu-category">
+                <h3 class="menu-category-title">Shots</h3>
+                <div class="menu-items">
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Shot</span><span class="menu-item-price">3 €</span></div><p class="menu-item-desc">Vodka, Tequila, Rum, Jägermeister</p></div>
+                </div>
+            </div>
+            <div class="menu-category">
+                <h3 class="menu-category-title">Analcolici</h3>
+                <div class="menu-items">
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Virgin Mojito</span><span class="menu-item-price">5 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Coca-Cola / Fanta / Sprite</span><span class="menu-item-price">3 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Succhi di Frutta</span><span class="menu-item-price">3 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Red Bull</span><span class="menu-item-price">4 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Acqua 50cl</span><span class="menu-item-price">2 €</span></div></div>
+                </div>
+            </div>
+            <div class="menu-category">
+                <h3 class="menu-category-title">Vini & Bollicine</h3>
+                <div class="menu-items">
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Prosecco al Calice</span><span class="menu-item-price">4 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Prosecco Bottiglia</span><span class="menu-item-price">18 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Vino Bianco/Rosso al Calice</span><span class="menu-item-price">4 €</span></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOD MENU -->
+    <div class="menu-page" id="menu-food">
+        <div class="menu-page-header">
+            <h2 class="menu-page-title">🍔 FOOD MENU</h2>
+            <div class="menu-close-btn" onclick="closeMenuPage('food')">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </div>
+        </div>
+        <div class="menu-page-content">
+            <div class="menu-category">
+                <h3 class="menu-category-title">Fritti</h3>
+                <div class="menu-items">
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Patatine Fritte</span><span class="menu-item-price">4 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Patatine Fritte Grandi</span><span class="menu-item-price">6 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Fries Boom</span><span class="menu-item-price">7 €</span></div><p class="menu-item-desc">Cheddar, Bacon, Jalapeño</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Olive Ascolane</span><span class="menu-item-price">5 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Mozzarella Sticks</span><span class="menu-item-price">5 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Jalapeños</span><span class="menu-item-price">5 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Onion Rings</span><span class="menu-item-price">5 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Pollo PopCorn</span><span class="menu-item-price">6 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Alitas Fritas</span><span class="menu-item-price">6 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Polpette Fritte</span><span class="menu-item-price">7 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Fritto Misto</span><span class="menu-item-price">20 €</span></div><p class="menu-item-desc">Da condividere!</p><div class="menu-item-tags"><span class="menu-item-tag">Per 2-3 persone</span></div></div>
+                </div>
+            </div>
+            <div class="menu-category">
+                <h3 class="menu-category-title">Burger</h3>
+                <p class="menu-category-subtitle">Con patatine. Disponibili anche scomposti nel piatto (+1€)</p>
+                <div class="menu-items">
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Simple Burger</span><span class="menu-item-price">11 €</span></div><p class="menu-item-desc">Burger di Scottona 200g, Salsa Burger, Edamer, Lattuga, Pomodoro</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Bacon Burger</span><span class="menu-item-price">11 €</span></div><p class="menu-item-desc">Burger di Scottona 200g, Salsa BBQ, Cheddar, Bacon</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">No Burger</span><span class="menu-item-price">11 €</span></div><p class="menu-item-desc">Cipolla BBQ, Verdure alla Griglia, Burratina Pugliese</p><div class="menu-item-tags"><span class="menu-item-tag">Vegetariano</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Crocky Burger</span><span class="menu-item-price">11 €</span></div><p class="menu-item-desc">Filetto di Pollo Croccante, Salsa Burger, Lattuga, Pomodoro, Cheddar, Bacon</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Italy</span><span class="menu-item-price">12 €</span></div><p class="menu-item-desc">Burratina Pugliese, Pesto alla Genovese, Pomodorini Confit, Basilico, Grana</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Fumoso VEG</span><span class="menu-item-price">12 €</span></div><p class="menu-item-desc">Burratina Affumicata, Cipolla BBQ, Patate al Forno, Zucchine alla Griglia</p><div class="menu-item-tags"><span class="menu-item-tag">Vegetariano</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Crocky Legend</span><span class="menu-item-price">13 €</span></div><p class="menu-item-desc">Filetto di Pollo Croccante, Bacon, Scamorza Affumicata, Cipolla Caramellata alla Salsa BBQ, Patate al Forno</p><div class="menu-item-tags"><span class="menu-item-tag">Best Seller</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Carbonaro</span><span class="menu-item-price">15 €</span></div><p class="menu-item-desc">Burger 200g, Pancetta al Pepe Nero, Crema di Pecorino, Scaglie di Grana</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Mamimo</span><span class="menu-item-price">15 €</span></div><p class="menu-item-desc">Burger 200g, Pesto alla Genovese, Basilico, Pomodorini Confit, Burratina Pugliese</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Heavy</span><span class="menu-item-price">15 €</span></div><p class="menu-item-desc">Burger 200g, Salsa Piccante, Cipolla Rossa di Tropea, Stracciatella di Burrata, Spianata</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Vicking</span><span class="menu-item-price">15 €</span></div><p class="menu-item-desc">Burger 200g, Cipolla Caramellata alla Salsa BBQ, Peperoni, Edamer, Anelli di Cipolla, Uovo all'Occhio, Bacon</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Kimono</span><span class="menu-item-price">15 €</span></div><p class="menu-item-desc">Burger 200g, Burratina Affumicata, Cipolla BBQ, Patate al Forno, Bacon</p></div>
+                </div>
+            </div>
+            <div class="menu-category">
+                <h3 class="menu-category-title">Toast</h3>
+                <p class="menu-category-subtitle">Con Salsa Rosa</p>
+                <div class="menu-items">
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Classico</span><span class="menu-item-price">5 €</span></div><p class="menu-item-desc">Prosciutto Cotto, Edamer</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Rico Cotto</span><span class="menu-item-price">6,50 €</span></div><p class="menu-item-desc">Insalata, Pomodoro, Frittarina con Grana, Edamer</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Fungoso</span><span class="menu-item-price">6,50 €</span></div><p class="menu-item-desc">Prosciutto Cotto, Edamer, Funghi</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Vegetariano</span><span class="menu-item-price">6 €</span></div><p class="menu-item-desc">Edamer, Verdure alla Griglia</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Taki</span><span class="menu-item-price">7 €</span></div><p class="menu-item-desc">Fesa di Tacchino, Zucchine, Edamer</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Prosciutto Crudo</span><span class="menu-item-price">7,50 €</span></div><p class="menu-item-desc">Prosciutto Cotto, Bacon, Edamer, Uovo</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Toast Pork</span><span class="menu-item-price">7,50 €</span></div><p class="menu-item-desc">Porchetta, Scamorza, Peperoni</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Parma Club</span><span class="menu-item-price">8 €</span></div><p class="menu-item-desc">Prosciutto Cotto, Bacon, Edamer, Lattuga, Pomodoro</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Norvegese</span><span class="menu-item-price">8 €</span></div><p class="menu-item-desc">Avocado, Salmone Affumicato, Pomodoro, Philadelphia</p></div>
+                </div>
+            </div>
+            <div class="menu-category">
+                <h3 class="menu-category-title">Piadine</h3>
+                <p class="menu-category-subtitle">Con Salsa Rosa</p>
+                <div class="menu-items">
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Classica</span><span class="menu-item-price">6 €</span></div><p class="menu-item-desc">Prosciutto Cotto, Edamer</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Verdurella</span><span class="menu-item-price">6 €</span></div><p class="menu-item-desc">Edamer, Verdure alla Griglia</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Delicata</span><span class="menu-item-price">8 €</span></div><p class="menu-item-desc">Tacchino, Philadelphia, Zucchine</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Cretino</span><span class="menu-item-price">8 €</span></div><p class="menu-item-desc">Prosciutto Crudo, Mozzarella, Rucola, Pomodorini</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Speck</span><span class="menu-item-price">8 €</span></div><p class="menu-item-desc">Speck, Brie, Funghi</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Pork Helvetia</span><span class="menu-item-price">8 €</span></div><p class="menu-item-desc">Porchetta, Scamorza, Peperoni</p></div>
+                </div>
+            </div>
+            <div class="menu-category">
+                <h3 class="menu-category-title">Insalatone</h3>
+                <p class="menu-category-subtitle">Con Crostini</p>
+                <div class="menu-items">
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Greca</span><span class="menu-item-price">10 €</span></div><p class="menu-item-desc">Iceberg, Feta Greca, Cipolla Tropea, Cetrioli, Pomodorini, Olive Nere</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Cesar Salad</span><span class="menu-item-price">11 €</span></div><p class="menu-item-desc">Iceberg, Pollo alla Piastra, Bacon, Scaglie di Grana, Salsa Cesar</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Mare</span><span class="menu-item-price">12 €</span></div><p class="menu-item-desc">Misticanza, Tonno, Gamberetti, Pomodorini, Mais, Olive, Capperi</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Pugliese</span><span class="menu-item-price">12 €</span></div><p class="menu-item-desc">Misticanza, Burrata, Pomodorini, Olive Taggiasche, Acciughe, Pesto</p></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Avocado</span><span class="menu-item-price">14 €</span></div><p class="menu-item-desc">Misticanza, Salmone Affumicato, Avocado, Pomodorini, Limone, Aceto Balsamico</p></div>
+                </div>
+            </div>
+            <div class="menu-category">
+                <h3 class="menu-category-title">Dessert</h3>
+                <div class="menu-items">
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Dolce del Giorno</span><span class="menu-item-price">5 €</span></div><p class="menu-item-desc">Chiedi al nostro staff!</p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 80);
+        });
+        function toggleMenu() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        }
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.querySelector('.nav-links').classList.remove('active');
+            });
+        });
+        const reveals = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            reveals.forEach(reveal => {
+                if (reveal.getBoundingClientRect().top < window.innerHeight - 120) {
+                    reveal.classList.add('active');
+                }
+            });
+        };
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+        function openMenuPage(type) {
+            document.getElementById(`menu-${type}`).classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeMenuPage(type) {
+            document.getElementById(`menu-${type}`).classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeMenuPage('drinks');
+                closeMenuPage('food');
+            }
+        });
+    </script>
+</body>
+</html>
